@@ -1,0 +1,26 @@
+{
+    "name": "gcorpllc/messto",
+    "type": "package",
+    "version": "1.0.0",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Gcorpllc\\Messto\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Gcorpllc\\Messto\\Providers\\MesstoServiceProvider"
+            ]
+        }
+    },
+    "authors": [
+        {
+            "name": "Dr Manhattan"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    }
+}
