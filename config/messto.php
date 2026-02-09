@@ -1,17 +1,58 @@
 <?php
+
 return [
     /*
- |--------------------------------------------------------------------------
- | Application Name
- |--------------------------------------------------------------------------
- |
- | This value is the name of your application, which will be used when the
- | framework needs to place the application's name in a notification or
- | other UI elements where an application name needs to be displayed.
- |
- */
+    |--------------------------------------------------------------------------
+    | Default SMS Gateway
+    |--------------------------------------------------------------------------
+    |
+    | This is the default gateway that will be used for sending messages
+    | if no other gateway is specified or active in the database.
+    |
+    */
+    'default_gateway' => env('MESSTO_DEFAULT_GATEWAY', 'melipayamak'),
 
-
-    'default_gateway' => env('MESSAGE_DEFAULT_GATEWAY', 'melipayamak'),
-
+    /*
+    |--------------------------------------------------------------------------
+    | Gateways Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Here you can configure the settings for each SMS gateway.
+    | Priority: Admin Panel (DB) > ENV > Config File
+    |
+    */
+    'gateways' => [
+        'melipayamak' => [
+            'username' => env('MESSTO_MELIPAYAMAK_USERNAME'),
+            'password' => env('MESSTO_MELIPAYAMAK_PASSWORD'),
+            'from' => env('MESSTO_MELIPAYAMAK_FROM'),
+            'otp_pattern_id' => env('MESSTO_MELIPAYAMAK_OTP_PATTERN_ID'),
+        ],
+        'kavenegar' => [
+            'api_key' => env('MESSTO_KAVENEGAR_API_KEY'),
+            'from' => env('MESSTO_KAVENEGAR_FROM'),
+            'otp_template' => env('MESSTO_KAVENEGAR_OTP_TEMPLATE'),
+        ],
+        'farazsms' => [
+            'username' => env('MESSTO_FARAZSMS_USERNAME'),
+            'password' => env('MESSTO_FARAZSMS_PASSWORD'),
+            'from' => env('MESSTO_FARAZSMS_FROM'),
+            'otp_pattern_code' => env('MESSTO_FARAZSMS_OTP_PATTERN_CODE'),
+        ],
+        'ghasedak' => [
+            'api_key' => env('MESSTO_GHASEDAK_API_KEY'),
+            'from' => env('MESSTO_GHASEDAK_FROM'),
+            'otp_template' => env('MESSTO_GHASEDAK_OTP_TEMPLATE'),
+        ],
+        'twilio' => [
+            'account_sid' => env('MESSTO_TWILIO_ACCOUNT_SID'),
+            'auth_token' => env('MESSTO_TWILIO_AUTH_TOKEN'),
+            'from' => env('MESSTO_TWILIO_FROM'),
+        ],
+        'vonage' => [
+            'api_key' => env('MESSTO_VONAGE_API_KEY'),
+            'api_secret' => env('MESSTO_VONAGE_API_SECRET'),
+            'from' => env('MESSTO_VONAGE_FROM'),
+        ],
+    ],
 ];
