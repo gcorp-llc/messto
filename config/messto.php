@@ -14,6 +14,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Failover Chain
+    |--------------------------------------------------------------------------
+    |
+    | Order of drivers to try in case of failure. If empty, uses active DB
+    | gateways or default driver.
+    |
+    */
+    'failover_chain' => [
+        // 'melipayamak',
+        // 'kavenegar',
+        // 'smsir',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Gateways Configuration
     |--------------------------------------------------------------------------
     |
@@ -44,6 +59,11 @@ return [
             'from' => env('MESSTO_GHASEDAK_FROM'),
             'otp_template' => env('MESSTO_GHASEDAK_OTP_TEMPLATE'),
         ],
+        'smsir' => [
+            'api_key' => env('MESSTO_SMSIR_API_KEY'),
+            'from' => env('MESSTO_SMSIR_FROM'),
+            'otp_template_id' => env('MESSTO_SMSIR_OTP_TEMPLATE_ID'),
+        ],
         'twilio' => [
             'account_sid' => env('MESSTO_TWILIO_ACCOUNT_SID'),
             'auth_token' => env('MESSTO_TWILIO_AUTH_TOKEN'),
@@ -54,5 +74,6 @@ return [
             'api_secret' => env('MESSTO_VONAGE_API_SECRET'),
             'from' => env('MESSTO_VONAGE_FROM'),
         ],
+        'log' => [],
     ],
 ];
