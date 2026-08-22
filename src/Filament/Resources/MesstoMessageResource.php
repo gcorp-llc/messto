@@ -21,12 +21,17 @@ class MesstoMessageResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('recipient')->readOnly(),
+                Forms\Components\TextInput::make('pattern_id')->readOnly(),
                 Forms\Components\Textarea::make('content')->readOnly(),
                 Forms\Components\TextInput::make('driver')->readOnly(),
+                Forms\Components\TextInput::make('provider_used')->readOnly(),
                 Forms\Components\TextInput::make('status')->readOnly(),
                 Forms\Components\TextInput::make('tracking_code')->readOnly(),
+                Forms\Components\TextInput::make('cost')->readOnly(),
+                Forms\Components\TextInput::make('retry_count')->readOnly(),
                 Forms\Components\DateTimePicker::make('sent_at')->readOnly(),
                 Forms\Components\KeyValue::make('response')->readOnly(),
+                Forms\Components\KeyValue::make('metadata')->readOnly(),
             ]);
     }
 
@@ -35,8 +40,9 @@ class MesstoMessageResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('recipient')->searchable(),
-                Tables\Columns\TextColumn::make('content')->limit(50),
-                Tables\Columns\TextColumn::make('driver')->badge(),
+                Tables\Columns\TextColumn::make('pattern_id')->label('Pattern ID')->placeholder('-'),
+                Tables\Columns\TextColumn::make('content')->limit(40),
+                Tables\Columns\TextColumn::make('provider_used')->label('Provider')->badge(),
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -46,6 +52,7 @@ class MesstoMessageResource extends Resource
                         default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('tracking_code'),
+                Tables\Columns\TextColumn::make('cost')->placeholder('0.00'),
                 Tables\Columns\TextColumn::make('sent_at')->dateTime()->sortable(),
             ])
             ->filters([
@@ -55,14 +62,16 @@ class MesstoMessageResource extends Resource
                         'failed' => 'Failed',
                         'pending' => 'Pending',
                     ]),
-                Tables\Filters\SelectFilter::make('driver')
+                Tables\Filters\SelectFilter::make('provider_used')
                     ->options([
                         'melipayamak' => 'MeliPayamak',
                         'kavenegar' => 'Kavenegar',
                         'farazsms' => 'FarazSMS',
                         'ghasedak' => 'Ghasedak',
+                        'smsir' => 'SMS.ir',
                         'twilio' => 'Twilio',
                         'vonage' => 'Vonage',
+                        'log' => 'Log Driver',
                     ]),
             ])
             ->actions([

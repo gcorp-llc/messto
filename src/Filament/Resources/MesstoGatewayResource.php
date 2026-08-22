@@ -32,8 +32,10 @@ class MesstoGatewayResource extends Resource
                                 'kavenegar' => 'Kavenegar',
                                 'farazsms' => 'FarazSMS',
                                 'ghasedak' => 'Ghasedak',
+                                'smsir' => 'SMS.ir',
                                 'twilio' => 'Twilio',
                                 'vonage' => 'Vonage',
+                                'log' => 'Log Driver',
                             ])
                             ->required()
                             ->reactive(),
@@ -67,6 +69,11 @@ class MesstoGatewayResource extends Resource
                             Forms\Components\TextInput::make('settings.from')->required(),
                             Forms\Components\TextInput::make('settings.otp_template'),
                         ],
+                        'smsir' => [
+                            Forms\Components\TextInput::make('settings.api_key')->required(),
+                            Forms\Components\TextInput::make('settings.from')->required(),
+                            Forms\Components\TextInput::make('settings.otp_template_id'),
+                        ],
                         'twilio' => [
                             Forms\Components\TextInput::make('settings.account_sid')->required(),
                             Forms\Components\TextInput::make('settings.auth_token')->password()->required(),
@@ -77,6 +84,7 @@ class MesstoGatewayResource extends Resource
                             Forms\Components\TextInput::make('settings.api_secret')->password()->required(),
                             Forms\Components\TextInput::make('settings.from')->required(),
                         ],
+                        'log' => [],
                         default => [
                             Forms\Components\Placeholder::make('info')->content('Please select a driver first.'),
                         ],

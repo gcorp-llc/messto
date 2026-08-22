@@ -11,11 +11,16 @@ return new class extends Migration
         Schema::create('messto_messages', function (Blueprint $table) {
             $table->id();
             $table->string('recipient');
-            $table->text('content');
+            $table->text('content')->nullable();
+            $table->string('pattern_id')->nullable();
             $table->string('driver')->nullable();
+            $table->string('provider_used')->nullable();
             $table->string('status')->default('pending'); // pending, sent, failed
             $table->string('tracking_code')->nullable();
+            $table->decimal('cost', 10, 2)->nullable();
+            $table->unsignedInteger('retry_count')->default(0);
             $table->json('response')->nullable();
+            $table->json('metadata')->nullable();
             $table->timestamp('sent_at')->nullable();
             $table->timestamps();
         });

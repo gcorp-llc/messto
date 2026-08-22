@@ -5,13 +5,10 @@ namespace Gcorpllc\Messto\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \Gcorpllc\Messto\Messto to(string $recipient)
- * @method static \Gcorpllc\Messto\Messto message(string $message)
- * @method static \Gcorpllc\Messto\Messto pattern(string $pattern)
- * @method static \Gcorpllc\Messto\Messto params(array $params)
- * @method static \Gcorpllc\Messto\Messto otp(string $code)
+ * @method static \Gcorpllc\Messto\Messto to(string|array $recipient)
+ * @method static \Gcorpllc\Messto\Testing\MesstoFake fake()
+ * @method static void extend(string $driver, \Closure $callback)
  * @method static \Gcorpllc\Messto\Messto driver(string $driver)
- * @method static array send()
  *
  * @see \Gcorpllc\Messto\Messto
  */
